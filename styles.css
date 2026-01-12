@@ -1,0 +1,268 @@
+:root {
+    --bg-color: #0f111a;
+    --text-color: #e2e8f0;
+    --accent-blue: #38bdf8;
+    /* Cyan/Blue for Official */
+    --accent-orange: #fbbf24;
+    /* Amber/Orange for Candidates */
+    --card-bg: rgba(30, 41, 59, 0.95);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden;
+    /* Full screen map */
+    height: 100vh;
+    width: 100vw;
+}
+
+.app-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    max-width: 350px;
+}
+
+.map-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.map-header p {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    background: var(--bg-color);
+}
+
+/* Dark Map Filters for Standard Tiles */
+.leaflet-layer {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Fix Labels after inversion if needed, or just accept the stylized look. 
+   Often simple inversion looks good enough for "dark mode". */
+
+.legend {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--card-bg);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.dot.official {
+    background-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.dot.candidate {
+    background-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+
+/* Custom Marker Styling */
+.custom-div-icon {
+    background: transparent;
+    border: none;
+}
+
+.marker-pin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50% 50% 50% 0;
+    background: var(--accent-blue);
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -15px 0 0 -15px;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.marker-pin::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    margin: 7px 0 0 7px;
+    background: #fff;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.marker-pulse {
+    background: rgba(56, 189, 248, 0.4);
+    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: -7px 0 0 -7px;
+    transform: rotateX(55deg);
+    z-index: -2;
+}
+
+.marker-pulse::after {
+    content: "";
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    position: absolute;
+    margin: -13px 0 0 -13px;
+    animation: pulsate 2s ease-out;
+    animation-iteration-count: infinite;
+    opacity: 0;
+    box-shadow: 0 0 1px 2px var(--accent-blue);
+    animation-delay: 1.1s;
+}
+
+@keyframes pulsate {
+    0% {
+        transform: scale(0.1, 0.1);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.2, 1.2);
+        opacity: 0;
+    }
+}
+
+/* Variant for hotspots - Fixed Selector */
+.marker-pin.hotspot-pin {
+    background: var(--accent-orange);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+}
+
+.marker-pulse.hotspot-pin::after {
+    box-shadow: 0 0 1px 2px var(--accent-orange);
+}
+
+/* Popups */
+.leaflet-popup-content-wrapper {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    /* For image */
+    padding: 0;
+    /* Remove default padding for image */
+}
+
+.leaflet-popup-content {
+    margin: 0 !important;
+    width: 260px !important;
+}
+
+.popup-image-container {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    position: relative;
+}
+
+.popup-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.marker-highlight:hover .popup-image {
+    transform: scale(1.1);
+}
+
+.popup-text {
+    padding: 1rem;
+}
+
+.leaflet-popup-tip {
+    background: var(--card-bg);
+}
+
+.popup-content h3 {
+    color: var(--accent-blue);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.popup-content.hotspot h3 {
+    color: var(--accent-orange);
+}
+
+.popup-content p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+}
+
+.popup-stat {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-top: 8px;
+    display: block;
+    font-weight: 600;
+}
