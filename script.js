@@ -105,7 +105,7 @@ const locations = [
         type: "candidate",
         desc: "High quality of life, clean environment, and fish-rich diet.",
         stat: "Genetic Resilience",
-        image: "nordic_centenarian_1768234375759.png"
+        image: "iceland_centenarian_1768521987351.png"
     },
     {
         name: "Singapore",
